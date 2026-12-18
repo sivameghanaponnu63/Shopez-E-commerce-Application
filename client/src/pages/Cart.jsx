@@ -1,0 +1,4 @@
+import {useEffect,useState} from 'react';import {Link} from 'react-router-dom';import api from '../services/api';
+export default function Cart(){const [cart,setCart]=useState({items:[]}),[error,setError]=useState('');const load=()=>api.get('/cart').then(r=>setCart(r.data.cart));useEffect(()=>{load();},[]);
+ const remove=async id=>{await api.delete(`/cart/items/${id}`);load();};const total=cart.items.reduce((s,i)=>s+(i.product?.price||0)*i.quantity,0);
+ return <main className="container"><h1>Your cart</h1>{cart.items.length===0?<p>Your cart is empty. <Link to="/">Start shopping</Link></p>:<><div className="cart-list">{cart.items.map(i=><div className="cart-row" key={i._id}><div><b>{i.product?.name}</b><p>₹{i.product?.price} × {i.quantity}</p></div><button onClick={()=>remove(i._id)}>Remove</button></div>)}</div><h2>Total: ₹{total.toLocaleString('en-IN')}</h2><Link className="primary inline" to="/checkout">Proceed to checkout</Link></>}</main>}

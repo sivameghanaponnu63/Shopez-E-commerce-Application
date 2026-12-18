@@ -1,0 +1,3 @@
+import {Router} from 'express';import {listProducts,getProduct,createProduct,updateProduct,deleteProduct,myProducts,restock} from '../controllers/productController.js';import {protect,authorize} from '../middleware/auth.js';import upload from '../middleware/upload.js';
+const r=Router();r.get('/',listProducts);r.get('/mine',protect,authorize('seller'),myProducts);r.get('/:id',getProduct);
+r.post('/',protect,authorize('seller'),upload.array('images',5),createProduct);r.put('/:id',protect,authorize('seller'),upload.array('images',5),updateProduct);r.delete('/:id',protect,authorize('seller'),deleteProduct);r.post('/:id/restock',protect,authorize('seller'),restock);export default r;
